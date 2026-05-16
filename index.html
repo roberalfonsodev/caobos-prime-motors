@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CAOBOS PRIME MOTORS - Compra y venta de vehículos premium en Cúcuta. El lujo que mereces, el valor que buscas. Vehículos certificados, financiamiento y atención personalizada.">
+    <meta name="keywords" content="vehículos premium, comprar carro Cúcuta, vender carro, concesionario premium, CAOBOS PRIME MOTORS, SUVs, camionetas, vehículos certificados">
+    <meta name="author" content="CAOBOS PRIME MOTORS">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:title" content="CAOBOS PRIME MOTORS | Vehículos Premium en Cúcuta">
+    <meta property="og:description" content="El lujo que mereces, el valor que buscas. Descubre nuestra colección de vehículos premium certificados.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="CAOBOS PRIME MOTORS">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CAOBOS PRIME MOTORS | Vehículos Premium">
+    <meta name="twitter:description" content="El lujo que mereces, el valor que buscas. Vehículos certificados premium en Cúcuta.">
+
+    <title>CAOBOS PRIME MOTORS | Vehículos Premium en Cúcuta - El lujo que mereces, el valor que buscas</title>
+
+    <!-- Google Fonts: tipografía premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           RESET & VARIABLES GLOBALES
+           ============================================================ */
+        :root {
+            --negro-profundo: #0a0a0a;
+            --negro-elegante: #111111;
+            --negro-medio: #1a1a1a;
+            --gris-oscuro: #2a2a2a;
+            --gris-medio: #3a3a3a;
+            --gris-claro: #6b6b6b;
+            --gris-muy-claro: #a0a0a0;
+            --blanco-puro: #ffffff;
+            --blanco-hueso: #f5f5f5;
+            --blanco-roto: #e8e8e8;
+            --dorado-principal: #c8a45c;
+            --dorado-claro: #d4af37;
+            --dorado-oscuro: #b8963e;
+            --dorado-brillo: #e2c87f;
+            --dorado-sutil: rgba(200, 164, 92, 0.15);
+            --dorado-glass: rgba(200, 164, 92, 0.08);
+            --sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --sombra-media: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --sombra-dorada: 0 4px 24px rgba(200, 164, 92, 0.2);
+            --sombra-elevacion: 0 20px 50px rgba(0, 0, 0, 0.5);
+            --transicion-suave: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            --transicion-elegante: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --borde-dorado: 1px solid rgba(200, 164, 92, 0.3);
+            --borde-sutil: 1px solid rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(17, 17, 17, 0.7);
+            --glass-bg-claro: rgba(30, 30, 30, 0.6);
+            --nav-height: 80px;
+            --nav-height-mobile: 64px;
+            --radio-borde: 16px;
+            --radio-borde-sm: 10px;
+            --radio-borde-xs: 6px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--dorado-principal) var(--negro-medio);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--negro-medio);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--dorado-principal);
+            border-radius: 3px;
+        }
+
+        body {
+            font-family: 'Inter', 'Raleway', sans-serif;
+            background-color: var(--negro-profundo);
+            color: var(--blanco-hueso);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: -0.01em;
+        }
+
+        /* ============================================================
+           LOADING SCREEN
+           ============================================================ */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--negro-profundo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            pointer-events: all;
+        }
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #loading-screen .loader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--dorado-principal);
+            letter-spacing: 0.06em;
+            animation: loaderPulse 1.2s ease-in-out infinite;
+            text-align: center;
+            line-height: 1.2;
+        }
+        #loading-screen .loader-logo span {
+            display: block;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: var(--gris-muy-claro);
+            margin-top: 6px;
+        }
+        #loading-screen .loader-bar {
+            width: 80px;
+            height: 2px;
+            background: var(--gris-oscuro);
+            border-radius: 2px;
+            margin-top: 24px;
+            overflow: hidden;
+        }
+        #loading-screen .loader-bar-inner {
+            width: 30%;
+            height: 100%;
+            background: var(--dorado-principal);
+            border-radius: 2px;
+            animation: loaderBar 1.5s ease-in-out infinite;
+        }
+        @keyframes loaderPulse {
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.04);
+            }
+        }
+        @keyframes loaderBar {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(350%);
+            }
+        }
+
+        /* ============================================================
+           NAVBAR STICKY PREMIUM
+           ============================================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10000;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 3rem;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--transicion-elegante);
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(200, 164, 92, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .navbar-logo .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: transparent; /*linear-gradient(135deg, var(--dorado-principal), var(--dorado-oscuro));*/
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--negro-profundo);
+            letter-spacing: 0;
+            flex-shrink: 0;
+            box-shadow: var(--sombra-dorada);
+        }
+        .navbar-logo .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+        .navbar-logo .logo-text .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--blanco-puro);
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+        .navbar-logo .logo-text .brand-slogan {
+            font-size: 0.62rem;
+            color: var(--dorado-principal);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gris-muy-claro);
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            transition: var(--transicion-suave);
+            position: relative;
+            padding: 6px 0;
+            white-space: nowrap;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--dorado-principal);
+            transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            border-radius: 1px;
+        }
+        .nav-links a:hover {
+            color: var(--dorado-claro);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: transparent;
+            border: 1.5px solid var(--dorado-principal);
+            color: var(--dorado-principal) !important;
+            padding: 10px 22px !important;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            letter-spacing: 0.05em !important;
+            transition: var(--transicion-suave) !important;
+            font-size: 0.82rem !important;
+            cursor: pointer;
+        }
+        .nav-cta:hover {
+            background: var(--dorado-principal) !important;
+            color: var(--negro-profundo) !important;
+            box-shadow: var(--sombra-dorada);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        /* Hamburguesa mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 10001;
+            padding: 8px;
+            background: transparent;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--blanco-puro);
+            border-radius: 2px;
+            transition: var(--transicion-suave);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* ============================================================
+           HERO SECTION CINEMATOGRÁFICA
+           ============================================================ */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--negro-profundo);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-image: url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=1920&q=80');
+            background-size: cover;
+            background-position: center 40%;
+            background-repeat: no-repeat;
+            filter: brightness(0.35) saturate(0.7);
+            transform: scale(1.05);
+            will-change: transform;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(180deg,
+                    rgba(10, 10, 10, 0.55) 0%,
+                    rgba(10, 10, 10, 0.7) 40%,
+                    rgba(10, 10, 10, 0.9) 80%,
+                    var(--negro-profundo) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--dorado-principal);
+            border: 1px solid rgba(200, 164, 92, 0.4);
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            background: rgba(200, 164, 92, 0.06);
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+            font-weight: 700;
+            color: var(--blanco-puro);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+        .hero-title .gold-accent {
+            color: var(--dorado-principal);
+            font-style: italic;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--gris-muy-claro);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 34px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transicion-suave);
+            text-align: center;
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--dorado-principal), var(--dorado-oscuro));
+            color: var(--negro-profundo);
+            border: none;
+            box-shadow: var(--sombra-dorada);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(200, 164, 92, 0.35);
+            filter: brightness(1.08);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: var(--blanco-puro);
+        }
+        .btn-outline:hover {
+            border-color: var(--dorado-principal);
+            color: var(--dorado-principal);
+            background: rgba(200, 164, 92, 0.06);
+            transform: translateY(-3px);
+        }
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: bounceDown 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+        .hero-scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gris-muy-claro);
+        }
+        .hero-scroll-indicator .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--dorado-principal), transparent);
+            border-radius: 1px;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(12px);
+            }
+        }
+
+        /* ============================================================
+           SECCIONES GENERALES
+           ============================================================ */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--dorado-principal);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--blanco-puro);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.8rem;
+        }
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gris-muy-claro);
+            max-width: 550px;
+            margin: 0 auto;
+            letter-spacing: 0.03em;
+        }
+        .gold-line {
+            width: 50px;
+            height: 2px;
+            background: var(--dorado-principal);
+            margin: 0 auto 1rem;
+            border-radius: 1px;
+        }
+
+        /* ============================================================
+           BUSCADOR DE VEHÍCULOS
+           ============================================================ */
+        .search-section {
+            background: var(--negro-medio);
+            border-radius: var(--radio-borde);
+            padding: 2.5rem 2rem;
+            margin-top: -40px;
+            position: relative;
+            z-index: 5;
+            border: var(--borde-sutil);
+            box-shadow: var(--sombra-media);
+        }
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .search-group label {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gris-claro);
+            font-weight: 600;
+        }
+        .search-group select,
+        .search-group input {
+            background: var(--negro-elegante);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--blanco-puro);
+            padding: 12px 16px;
+            border-radius: var(--radio-borde-xs);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transicion-suave);
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+        }
+        .search-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8a45c' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+        .search-group select:hover,
+        .search-group input:hover {
+            border-color: rgba(200, 164, 92, 0.4);
+        }
+        .search-group select:focus,
+        .search-group input:focus {
+            outline: none;
+            border-color: var(--dorado-principal);
+            box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.1);
+        }
+        .search-btn {
+            background: var(--dorado-principal);
+            color: var(--negro-profundo);
+            border: none;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transicion-suave);
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+            height: fit-content;
+            align-self: end;
+        }
+        .search-btn:hover {
+            background: var(--dorado-claro);
+            box-shadow: var(--sombra-dorada);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================================
+           TARJETAS DE VEHÍCULOS
+           ============================================================ */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+        .vehicle-card {
+            background: var(--negro-medio);
+            border-radius: var(--radio-borde);
+            overflow: hidden;
+            border: var(--borde-sutil);
+            transition: var(--transicion-elegante);
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .vehicle-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .vehicle-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-elevacion);
+            border-color: rgba(200, 164, 92, 0.3);
+        }
+        .vehicle-card-image {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: var(--gris-oscuro);
+        }
+        .vehicle-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .vehicle-card:hover .vehicle-card-image img {
+            transform: scale(1.06);
+        }
+        .vehicle-card-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: linear-gradient(135deg, var(--dorado-principal), var(--dorado-oscuro));
+            color: var(--negro-profundo);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            z-index: 1;
+        }
+        .vehicle-card-body {
+            padding: 1.2rem 1.3rem 1.4rem;
+        }
+        .vehicle-card-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.72rem;
+            color: var(--gris-claro);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.03em;
+            flex-wrap: wrap;
+        }
+        .vehicle-card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .vehicle-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--blanco-puro);
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.02em;
+        }
+        .vehicle-card-location {
+            font-size: 0.75rem;
+            color: var(--gris-muy-claro);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.04em;
+        }
+        .vehicle-card-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dorado-principal);
+            letter-spacing: -0.01em;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ============================================================
+           MODAL DETALLE VEHÍCULO
+           ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50000;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal {
+            background: var(--negro-medio);
+            border-radius: var(--radio-borde);
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: var(--borde-sutil);
+            box-shadow: var(--sombra-elevacion);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        .modal-close {
+            position: sticky;
+            top: 14px;
+            right: 14px;
+            float: right;
+            z-index: 10;
+            background: var(--negro-elegante);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--blanco-puro);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transicion-suave);
+        }
+        .modal-close:hover {
+            background: var(--dorado-principal);
+            color: var(--negro-profundo);
+            border-color: var(--dorado-principal);
+        }
+        .modal-gallery {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 1rem;
+            scroll-snap-type: x mandatory;
+        }
+        .modal-gallery img {
+            width: 280px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: var(--radio-borde-sm);
+            flex-shrink: 0;
+            scroll-snap-align: start;
+        }
+        .modal-body {
+            padding: 1rem 1.8rem 2rem;
+        }
+        .modal-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--blanco-puro);
+            margin-bottom: 0.3rem;
+        }
+        .modal-body .modal-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dorado-principal);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+        .modal-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .modal-spec {
+            background: var(--negro-elegante);
+            padding: 0.8rem;
+            border-radius: var(--radio-borde-xs);
+            text-align: center;
+            border: var(--borde-sutil);
+        }
+        .modal-spec .spec-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gris-claro);
+        }
+        .modal-spec .spec-value {
+            font-weight: 600;
+            color: var(--blanco-puro);
+            font-size: 0.9rem;
+        }
+        .modal-whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            transition: var(--transicion-suave);
+            text-align: center;
+        }
+        .modal-whatsapp-btn:hover {
+            background: #1ebe5b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+
+        /* ============================================================
+           BENEFICIOS / ¿POR QUÉ ELEGIRNOS?
+           ============================================================ */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem;
+        }
+        .benefit-card {
+            background: var(--negro-medio);
+            border-radius: var(--radio-borde);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: var(--borde-sutil);
+            transition: var(--transicion-elegante);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .benefit-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .benefit-card:hover {
+            border-color: rgba(200, 164, 92, 0.3);
+            box-shadow: var(--sombra-media);
+            transform: translateY(-6px);
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .benefit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--blanco-puro);
+            margin-bottom: 0.5rem;
+        }
+        .benefit-card p {
+            font-size: 0.85rem;
+            color: var(--gris-muy-claro);
+            letter-spacing: 0.03em;
+        }
+
+        /* ============================================================
+           ESTADÍSTICAS / COUNTERS
+           ============================================================ */
+        .stats-section {
+            background: var(--negro-medio);
+            border-radius: var(--radio-borde);
+            padding: 3rem 2rem;
+            border: var(--borde-sutil);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-item .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dorado-principal);
+            letter-spacing: -0.02em;
+        }
+        .stat-item .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--gris-muy-claro);
+            margin-top: 0.3rem;
+        }
+
+        /* ============================================================
+           TESTIMONIOS
+           ============================================================ */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+        .testimonial-card {
+            background: var(--negro-medio);
+            border-radius: var(--radio-borde);
+            padding: 2rem;
+            border: var(--borde-sutil);
+            transition: var(--transicion-elegante);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .testimonial-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .testimonial-card:hover {
+            border-color: rgba(200, 164, 92, 0.3);
+            box-shadow: var(--sombra-media);
+        }
+        .testimonial-stars {
+            color: var(--dorado-principal);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--blanco-hueso);
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            line-height: 1.6;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .testimonial-author img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--dorado-principal);
+        }
+        .testimonial-author strong {
+            color: var(--blanco-puro);
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+        }
+
+        /* ============================================================
+           FINANCIAMIENTO & VENDER
+           ============================================================ */
+        .finance-section {
+            background: linear-gradient(135deg, var(--negro-medio), var(--negro-elegante));
+            border-radius: var(--radio-borde);
+            padding: 3rem 2rem;
+            border: var(--borde-sutil);
+            text-align: center;
+        }
+        .sell-section {
+            background: linear-gradient(135deg, rgba(200, 164, 92, 0.08), rgba(200, 164, 92, 0.03));
+            border-radius: var(--radio-borde);
+            padding: 3rem 2rem;
+            border: 1px solid rgba(200, 164, 92, 0.2);
+            text-align: center;
+        }
+
+        /* ============================================================
+           MAPA
+           ============================================================ */
+        .map-container {
+            border-radius: var(--radio-borde);
+            overflow: hidden;
+            border: var(--borde-sutil);
+            height: 350px;
+            width: 100%;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ============================================================
+           FOOTER PREMIUM
+           ============================================================ */
+        .footer {
+            background: var(--negro-elegante);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+        }
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dorado-principal);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.04em;
+        }
+        .footer-col p,
+        .footer-col a {
+            color: var(--gris-muy-claro);
+            font-size: 0.82rem;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.03em;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover {
+            color: var(--dorado-principal);
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .footer-social a {
+            background: var(--negro-medio);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: var(--transicion-suave);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .footer-social a:hover {
+            background: var(--dorado-principal);
+            color: var(--negro-profundo);
+            border-color: var(--dorado-principal);
+        }
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--gris-claro);
+            letter-spacing: 0.06em;
+        }
+
+        /* ============================================================
+           BOTÓN FLOTANTE WHATSAPP
+           ============================================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 60000;
+            background: #25D366;
+            color: #fff;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            text-decoration: none;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
+            transition: var(--transicion-suave);
+            animation: floatPulse 2.5s ease-in-out infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 32px rgba(37, 211, 102, 0.5);
+            background: #1ebe5b;
+        }
+        @keyframes floatPulse {
+            0%,
+            100% {
+                box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
+            }
+            50% {
+                box-shadow: 0 10px 36px rgba(37, 211, 102, 0.55);
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE DESIGN
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 0 1.5rem;
+                height: var(--nav-height-mobile);
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 360px;
+                height: 100vh;
+                background: rgba(17, 17, 17, 0.97);
+                backdrop-filter: blur(30px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+                z-index: 10000;
+                padding: 3rem 2rem;
+                border-left: 1px solid rgba(255, 255, 255, 0.04);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-content {
+                padding: 1.5rem;
+            }
+            .section {
+                padding: 3rem 1.2rem;
+            }
+            .vehicles-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 1.2rem;
+            }
+            .whatsapp-float {
+                bottom: 20px;
+                right: 16px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .navbar-logo .logo-text .brand-name {
+                font-size: 0.9rem;
+            }
+            .navbar-logo .logo-text .brand-slogan {
+                font-size: 0.55rem;
+            }
+            .navbar-logo .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 13px 20px;
+                font-size: 0.82rem;
+            }
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-gallery img {
+                width: 220px;
+                height: 140px;
+            }
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.2rem;
+            }
+            .stat-item .stat-number {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    LOADING SCREEN
+    ============================================================ -->
+    <div id="loading-screen">
+        <div class="loader-logo">
+            CAOBOS PRIME MOTORS
+            <span>El lujo que mereces, el valor que buscas</span>
+        </div>
+        <div class="loader-bar">
+            <div class="loader-bar-inner"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    NAVBAR STICKY PREMIUM
+    ============================================================ -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+        <a href="#inicio" class="navbar-logo" aria-label="CAOBOS PRIME MOTORS - Ir al inicio">
+            <div class="logo-icon"><img style="width: 100%;" src="img/escudo-logo.png" alt="logo"></div>
+            <div class="logo-text">
+                <span class="brand-name">CAOBOS PRIME MOTORS</span>
+                <span class="brand-slogan">El lujo que mereces, el valor que buscas</span>
+            </div>
+        </a>
+        <ul class="nav-links" id="navLinks" role="menubar">
+            <li role="none"><a href="#inicio" role="menuitem">Inicio</a></li>
+            <li role="none"><a href="#vehiculos" role="menuitem">Vehículos</a></li>
+            <li role="none"><a href="#comprar" role="menuitem">Comprar</a></li>
+            <li role="none"><a href="#vender" role="menuitem">Vender</a></li>
+            <li role="none"><a href="#contacto" role="menuitem">Contáctanos</a></li>
+            <li role="none"><a href="https://wa.me/573105566228?text=Hola%20Caobos%20Prime%20Motors,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20acerca%20de%20sus%20servicios." target="_blank" rel="noopener" class="nav-cta" role="menuitem">WhatsApp</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú de navegación" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    HERO SECTION CINEMATOGRÁFICA
+    ============================================================ -->
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <span class="hero-tag">Concesionario Premium</span>
+            <h1 class="hero-title" id="heroTitle">
+                El lujo <span class="gold-accent">que mereces</span>,<br>el valor que buscas
+            </h1>
+            <p class="hero-subtitle">
+                Descubre una experiencia automotriz única en Cúcuta. Vehículos certificados, atención personalizada y la elegancia que solo CAOBOS PRIME MOTORS puede ofrecer.
+            </p>
+            <div class="hero-buttons">
+                <a href="#vehiculos" class="btn btn-primary">Explorar vehículos</a>
+                <a href="#vender" class="btn btn-outline">Vender mi vehículo</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" aria-hidden="true" onclick="document.getElementById('vehiculos').scrollIntoView({behavior:'smooth'})">
+            <span>Descubrir</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    BUSCADOR DE VEHÍCULOS
+    ============================================================ -->
+    <section class="section" id="comprar" aria-labelledby="searchTitle">
+        <div class="search-section">
+            <div class="section-header" style="margin-bottom:1.5rem;">
+                <span class="section-tag">Buscador premium</span>
+                <h2 class="section-title" id="searchTitle" style="font-size:1.6rem;">Encuentra tu próximo vehículo</h2>
+                <div class="gold-line"></div>
+            </div>
+            <div class="search-grid">
+                <div class="search-group">
+                    <label for="filterType">Tipo de vehículo</label>
+                    <select id="filterType">
+                        <option value="">Todos los tipos</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Camioneta">Camioneta</option>
+                        <option value="Sedán">Sedán</option>
+                        <option value="Deportivo">Deportivo</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <label for="filterBrand">Marca</label>
+                    <select id="filterBrand">
+                        <option value="">Todas las marcas</option>
+                        <option value="Mercedes-Benz">Mercedes-Benz</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Audi">Audi</option>
+                        <option value="Range Rover">Range Rover</option>
+                        <option value="Porsche">Porsche</option>
+                        <option value="Lexus">Lexus</option>
+                        <option value="Volvo">Volvo</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <label for="filterModel">Modelo</label>
+                    <input type="text" id="filterModel" placeholder="Ej: GLE, X5, Q7...">
+                </div>
+                <div class="search-group">
+                    <label for="filterPrice">Precio máximo</label>
+                    <select id="filterPrice">
+                        <option value="">Sin límite</option>
+                        <option value="150000000">$150.000.000 COP</option>
+                        <option value="250000000">$250.000.000 COP</option>
+                        <option value="400000000">$400.000.000 COP</option>
+                        <option value="600000000">$600.000.000 COP</option>
+                    </select>
+                </div>
+                <button class="search-btn" id="searchBtn" aria-label="Buscar vehículos">Buscar vehículo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    VEHÍCULOS DESTACADOS
+    ============================================================ -->
+    <section class="section" id="vehiculos" aria-labelledby="vehiclesTitle">
+        <div class="section-header">
+            <span class="section-tag">Colección exclusiva</span>
+            <h2 class="section-title" id="vehiclesTitle">Vehículos destacados</h2>
+            <div class="gold-line"></div>
+            <p class="section-subtitle">Cada vehículo ha sido rigurosamente seleccionado para garantizar la máxima calidad y satisfacción.</p>
+        </div>
+        <div class="vehicles-grid" id="vehiclesGrid">
+            <!-- Las tarjetas se generan dinámicamente con JS -->
+        </div>
+    </section>
+
+    <!-- ============================================================
+    MODAL DETALLE VEHÍCULO
+    ============================================================ -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="Cerrar detalle del vehículo">&times;</button>
+            <div class="modal-gallery" id="modalGallery"></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    ¿POR QUÉ ELEGIRNOS?
+    ============================================================ -->
+    <section class="section" aria-labelledby="benefitsTitle">
+        <div class="section-header">
+            <span class="section-tag">Nuestra diferencia</span>
+            <h2 class="section-title" id="benefitsTitle">¿Por qué elegirnos?</h2>
+            <div class="gold-line"></div>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <span class="benefit-icon">🏆</span>
+                <h3>Vehículos Certificados</h3>
+                <p>Cada unidad pasa por una inspección rigurosa de 150 puntos para garantizar su excelencia.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🛡️</span>
+                <h3>Garantía Premium</h3>
+                <p>Ofrecemos garantía extendida en todos nuestros vehículos para tu total tranquilidad.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🤝</span>
+                <h3>Atención Personalizada</h3>
+                <p>Un asesor exclusivo te acompañará durante todo el proceso de compra o venta.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">💰</span>
+                <h3>Financiamiento</h3>
+                <p>Alianzas con las mejores entidades financieras para ofrecerte tasas preferenciales.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🔒</span>
+                <h3>Compra Segura</h3>
+                <p>Transacciones 100% seguras con respaldo legal y documentación completa.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">✨</span>
+                <h3>Experiencia Premium</h3>
+                <p>Vive una experiencia de lujo desde el primer contacto hasta la entrega de tu vehículo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ESTADÍSTICAS
+    ============================================================ -->
+    <section class="section" aria-labelledby="statsTitle">
+        <div class="section-header">
+            <span class="section-tag">Números que respaldan</span>
+            <h2 class="section-title" id="statsTitle">Nuestra trayectoria</h2>
+            <div class="gold-line"></div>
+        </div>
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number" data-target="850">0</div>
+                <div class="stat-label">Vehículos vendidos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="1200">0</div>
+                <div class="stat-label">Clientes satisfechos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="8">0</div>
+                <div class="stat-label">Años de experiencia</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="6">0</div>
+                <div class="stat-label">Aliados financieros</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    TESTIMONIOS
+    ============================================================ -->
+    <section class="section" aria-labelledby="testimonialsTitle">
+        <div class="section-header">
+            <span class="section-tag">Lo que dicen nuestros clientes</span>
+            <h2 class="section-title" id="testimonialsTitle">Testimonios</h2>
+            <div class="gold-line"></div>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"Una experiencia increíble. Compré mi Mercedes-Benz GLE y el proceso fue impecable. Atención de primer nivel, recomendadísimo."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Carlos Rodríguez" loading="lazy">
+                    <strong>Carlos Rodríguez</strong>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"Vendí mi BMW X5 en tiempo récord y a un precio justo. El equipo de Caobos Prime Motors es sinónimo de seriedad y lujo."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="María Fernanda López" loading="lazy">
+                    <strong>María Fernanda López</strong>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>"El financiamiento fue rapidísimo y las condiciones excelentes. Ahora disfruto mi Range Rover Sport gracias a ellos. ¡Mil gracias!"</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Andrés Martínez" loading="lazy">
+                    <strong>Andrés Martínez</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FINANCIAMIENTO
+    ============================================================ -->
+    <section class="section" aria-labelledby="financeTitle">
+        <div class="finance-section">
+            <span class="section-tag">Financiamiento premium</span>
+            <h2 class="section-title" id="financeTitle" style="font-size:1.8rem;">Aliados bancarios que confían en ti</h2>
+            <div class="gold-line"></div>
+            <p style="max-width:550px;margin:0 auto 1.5rem;color:var(--gris-muy-claro);letter-spacing:0.03em;">
+                Trabajamos con las entidades financieras más prestigiosas para ofrecerte las mejores tasas del mercado. Tu vehículo premium está más cerca de lo que imaginas.
+            </p>
+            <a href="https://wa.me/573105566228?text=Hola%20Caobos%20Prime%20Motors,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20acerca%20de%20sus%20servicios%20de%20financiamiento." target="_blank" rel="noopener" class="btn btn-primary">Solicitar asesoría financiera</a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    VENDER VEHÍCULO
+    ============================================================ -->
+    <section class="section" id="vender" aria-labelledby="sellTitle">
+        <div class="sell-section">
+            <span class="section-tag">Vende con nosotros</span>
+            <h2 class="section-title" id="sellTitle" style="font-size:2rem;">¿Quieres vender tu vehículo?</h2>
+            <div class="gold-line"></div>
+            <p style="max-width:500px;margin:0 auto 1.5rem;color:var(--gris-muy-claro);letter-spacing:0.03em;">
+                Te ofrecemos la mejor valoración del mercado, proceso rápido y seguro. Contáctanos ahora y descubre por qué somos la opción premium para vender tu vehículo.
+            </p>
+            <a href="https://wa.me/573105566228?text=Hola%20Caobos%20Prime%20Motors,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20acerca%20de%20sus%20servicios." target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1rem;padding:16px 40px;">
+                QUIERO VENDER MI VEHÍCULO
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    MAPA Y UBICACIÓN
+    ============================================================ -->
+    <section class="section" id="contacto" aria-labelledby="mapTitle">
+        <div class="section-header">
+            <span class="section-tag">Visítanos</span>
+            <h2 class="section-title" id="mapTitle">Nuestra ubicación</h2>
+            <div class="gold-line"></div>
+            <p class="section-subtitle">Cl. 15a # 2E-80, Los Caobos, Cúcuta, Norte de Santander</p>
+        </div>
+        <div class="map-container">
+            <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.5!2d-72.5!3d7.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwNTQnMDAuMCJOIDcywrAzMCcwMC4wIlc!5e0!3m2!1ses!2sco!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de CAOBOS PRIME MOTORS en Cúcuta"
+            aria-label="Mapa de ubicación">
+        </iframe>
+    </div>
+</section>
+
+<!-- ============================================================
+FOOTER PREMIUM
+============================================================ -->
+<footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>CAOBOS PRIME MOTORS</h4>
+            <p style="color:var(--dorado-principal);font-style:italic;">"El lujo que mereces, el valor que buscas"</p>
+            <p>Concesionario premium en Cúcuta, Norte de Santander. Especialistas en vehículos de alta gama.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Enlaces rápidos</h4>
+            <a href="#inicio">Inicio</a>
+            <a href="#vehiculos">Vehículos</a>
+            <a href="#comprar">Comprar</a>
+            <a href="#vender">Vender</a>
+            <a href="#contacto">Contáctanos</a>
+        </div>
+        <div class="footer-col">
+            <h4>Información</h4>
+            <a href="#sobre-nosotros">Sobre nosotros</a>
+            <a href="#terminos">Términos y condiciones</a>
+            <a href="#privacidad">Cómo cuidamos tu privacidad</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contacto</h4>
+            <p>📍 Cl. 15a # 2E-80, Los Caobos, Cúcuta</p>
+            <p>📞 +57 310 5566228</p>
+            <p>✉️ caobosprimemotors@gmail.com</p>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/caobosprimemotors/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+                <a href="#" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
+                <a href="#" target="_blank" rel="noopener" aria-label="TikTok">🎵</a>
+                <a href="#" target="_blank" rel="noopener" aria-label="YouTube">▶️</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; <span id="currentYear"></span> CAOBOS PRIME MOTORS. Todos los derechos reservados. | Desarrollado por Dubin Roberto Alfonso.
+    </div>
+</footer>
+
+<!-- ============================================================
+BOTÓN FLOTANTE WHATSAPP
+============================================================ -->
+<a href="https://wa.me/573105566228?text=Hola%20Caobos%20Prime%20Motors,%20estoy%20interesado%20en%20sus%20veh%C3%ADculos%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp" title="Chatea con nosotros por WhatsApp">
+    <img src="img/whatsapp.png" alt="whatsapp">
+</a>
+
+<!-- ============================================================
+JAVASCRIPT VANILLA
+============================================================ -->
+<script>
+    (function() {
+        // ============================================================
+        // LOADING SCREEN
+        // ============================================================
+        const loadingScreen = document.getElementById('loading-screen');
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 800);
+        });
+        // Fallback por si load ya ocurrió
+        if (document.readyState === 'complete') {
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 400);
+        }
+
+        // ============================================================
+        // NAVBAR SCROLL & MOBILE TOGGLE
+        // ============================================================
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const allNavLinks = navLinks.querySelectorAll('a');
+
+        // Cambio de estilo al hacer scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Menú hamburguesa
+        hamburger.addEventListener('click', () => {
+            const isActive = navLinks.classList.contains('active');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', !isActive);
+            document.body.style.overflow = isActive ? '' : 'hidden';
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        allNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ============================================================
+        // DATOS DE VEHÍCULOS (9 vehículos premium realistas)
+        // ============================================================
+        const vehicles = [
+            {
+                id: 1,
+                type: 'SUV',
+                brand: 'Mercedes-Benz',
+                model: 'GLE 450',
+                year: 2023,
+                transmission: 'Automática',
+                mileage: '15.000 km',
+                fullName: 'Mercedes-Benz GLE 450 4MATIC',
+                price: '$385.000.000 COP',
+                city: 'Cúcuta',
+                badge: 'Premium',
+                images: [
+                    'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80',
+                    'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80',
+                    'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&q=80'
+                ],
+                description: 'SUV de lujo con motor 3.0L turbo, tracción integral 4MATIC, interior en cuero Nappa, sistema MBUX de última generación y asistencia de conducción inteligente.',
+                specs: { Motor: '3.0L Turbo', Potencia: '362 HP', Tracción: '4MATIC',
+                    '0-100': '5.6s', Asientos: '5', Color: 'Negro Obsidiana' }
+            },
+            {
+                id: 2,
+                type: 'SUV',
+                brand: 'BMW',
+                model: 'X5 xDrive40i',
+                year: 2023,
+                transmission: 'Automática',
+                mileage: '22.000 km',
+                fullName: 'BMW X5 xDrive40i M Sport',
+                price: '$420.000.000 COP',
+                city: 'Cúcuta',
+                badge: 'Premium',
+                images: [
+                    'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800&q=80',
+                    'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80',
+                    'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?w=800&q=80'
+                ],
+                description: 'BMW X5 con paquete M Sport, motor 3.0L TwinPower Turbo, suspensión adaptativa, techo panorámico y sistema iDrive 8 con pantalla curva.',
+                specs: { Motor: '3.0L TwinPower', Potencia: '375 HP', Tracción: 'xDrive',
+                    '0-100': '5.3s', Asientos: '5', Color: 'Blanco Mineral' }
+            },
+            {
+                id: 3,
+                type: 'SUV',
+                brand: 'Audi',
+                model: 'Q7 55 TFSI',
+                year: 2022,
+                transmission: 'Automática',
+                mileage: '28.000 km',
+                fullName: 'Audi Q7 55 TFSI Quattro',
+                price: '$350.000.000 COP',
+                city: 'Cúcuta',
+                badge: '',
+                images: [
+                    'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80',
+                    'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80',
+                    'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80'
+                ],
+                description: 'Audi Q7 con tecnología Quattro, motor V6 3.0L TFSI, Virtual Cockpit, suspensión neumática y espacio para 7 pasajeros con el máximo confort.',
+                specs: { Motor: '3.0L V6 TFSI', Potencia: '335 HP', Tracción: 'Quattro',
+                    '0-100': '5.9s', Asientos: '7', Color: 'Gris Daytona' }
+            },
+            {
+                id: 4,
+                type: 'Camioneta',
+                brand: 'Range Rover',
+                model: 'Sport HSE',
+                year: 2023,
+                transmission: 'Automática',
+                mileage: '10.000 km',
+                fullName: 'Range Rover Sport HSE Dynamic',
+                price: '$580.000.000 COP',
+                city: 'Cúcuta',
+                badge: 'Premium',
+                images: [
+                    'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80',
+                    'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800&q=80',
+                    'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80'
+                ],
+                description: 'Range Rover Sport HSE, motor 3.0L Ingenium mild-hybrid, suspensión Dynamic Air, interior en cuero Windsor y sistema Pivi Pro de infoentretenimiento.',
+                specs: { Motor: '3.0L MHEV', Potencia: '395 HP', Tracción: 'AWD', '0-100': '5.7s',
+                    Asientos: '5', Color: 'Azul Portofino' }
+            },
+            {
+                id: 5,
+                type: 'Deportivo',
+                brand: 'Porsche',
+                model: 'Cayenne Coupé',
+                year: 2022,
+                transmission: 'Automática',
+                mileage: '18.000 km',
+                fullName: 'Porsche Cayenne Coupé V6',
+                price: '$520.000.000 COP',
+                city: 'Cúcuta',
+                badge: 'Premium',
+                images: [
+                    'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&q=80',
+                    'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?w=800&q=80',
+                    'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80'
+                ],
+                description: 'Porsche Cayenne Coupé con diseño deportivo, motor V6 3.0L turbo, PDK de 8 velocidades, escape deportivo y paquete Sport Chrono.',
+                specs: { Motor: '3.0L V6 Turbo', Potencia: '335 HP', Tracción: 'AWD', '0-100': '5.9s',
+                    Asientos: '4', Color: 'Rojo Carmín' }
+            },
+            {
+                id: 6,
+                type: 'SUV',
+                brand: 'Lexus',
+                model: 'RX 350h',
+                year: 2023,
+                transmission: 'Automática',
+                mileage: '8.000 km',
+                fullName: 'Lexus RX 350h Luxury',
+                price: '$340.000.000 COP',
+                city: 'Cúcuta',
+                badge: '',
+                images: [
+                    'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80',
+                    'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80',
+                    'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800&q=80'
+                ],
+                description: 'Lexus RX 350h híbrido, eficiencia y lujo japonés, sistema Lexus Safety System+ 3.0, interior Takumi con acabados artesanales.',
+                specs: { Motor: '2.5L Híbrido', Potencia: '246 HP', Tracción: 'AWD', '0-100': '7.4s',
+                    Asientos: '5', Color: 'Plata Atomic' }
+            },
+            {
+                id: 7,
+                type: 'SUV',
+                brand: 'Volvo',
+                model: 'XC90 Recharge',
+                year: 2023,
+                transmission: 'Automática',
+                mileage: '12.000 km',
+                fullName: 'Volvo XC90 Recharge T8',
+                price: '$390.000.000 COP',
+                city: 'Cúcuta',
+                badge: '',
+                images: [
+                    'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80',
+                    'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?w=800&q=80',
+                    'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&q=80'
+                ],
+                description: 'Volvo XC90 híbrido enchufable, seguridad escandinava de primer nivel, 7 asientos, sistema Bowers & Wilkins y autonomía eléctrica de 70 km.',
+                specs: { Motor: '2.0L PHEV', Potencia: '455 HP', Tracción: 'AWD', '0-100': '5.1s',
+                    Asientos: '7', Color: 'Gris Thunder' }
+            },
+            {
+                id: 8,
+                type: 'Sedán',
+                brand: 'Mercedes-Benz',
+                model: 'E 300',
+                year: 2022,
+                transmission: 'Automática',
+                mileage: '25.000 km',
+                fullName: 'Mercedes-Benz E 300 Exclusive',
+                price: '$280.000.000 COP',
+                city: 'Cúcuta',
+                badge: '',
+                images: [
+                    'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80',
+                    'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80',
+                    'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800&q=80'
+                ],
+                description: 'Mercedes-Benz E 300, sedán ejecutivo con motor 2.0L turbo, MBUX, asistentes de conducción y un confort de marcha insuperable.',
+                specs: { Motor: '2.0L Turbo', Potencia: '255 HP', Tracción: 'Trasera', '0-100': '6.2s',
+                    Asientos: '5', Color: 'Plata Iridio' }
+            },
+            {
+                id: 9,
+                type: 'Camioneta',
+                brand: 'BMW',
+                model: 'X7 M60i',
+                year: 2023,
+                transmission: 'Automática',
+                mileage: '5.000 km',
+                fullName: 'BMW X7 M60i',
+                price: '$620.000.000 COP',
+                city: 'Cúcuta',
+                badge: 'Premium',
+                images: [
+                    'https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800&q=80',
+                    'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80',
+                    'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?w=800&q=80'
+                ],
+                description: 'BMW X7 M60i, el SUV más lujoso de BMW con motor V8 biturbo, 7 asientos, suspensión adaptativa M y acabados en cuero Merino.',
+                specs: { Motor: '4.4L V8 Biturbo', Potencia: '523 HP', Tracción: 'xDrive',
+                    '0-100': '4.5s', Asientos: '7', Color: 'Negro Zafiro' }
+            }
+        ];
+
+        // ============================================================
+        // RENDERIZAR TARJETAS DE VEHÍCULOS
+        // ============================================================
+        const vehiclesGrid = document.getElementById('vehiclesGrid');
+
+        function renderVehicles(vehiclesArray) {
+            vehiclesGrid.innerHTML = '';
+            vehiclesArray.forEach((v, index) => {
+                const card = document.createElement('div');
+                card.className = 'vehicle-card';
+                card.setAttribute('data-id', v.id);
+                card.setAttribute('data-type', v.type);
+                card.setAttribute('data-brand', v.brand);
+                card.setAttribute('data-price', v.price.replace(/[^0-9]/g, ''));
+                card.style.transitionDelay = index * 0.08 + 's';
+                card.innerHTML = `
+                    <div class="vehicle-card-image">
+                        <img src="${v.images[0]}" alt="${v.fullName}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=600&q=60'">
+                        ${v.badge ? `<span class="vehicle-card-badge">${v.badge}</span>` : ''}
+                    </div>
+                    <div class="vehicle-card-body">
+                        <div class="vehicle-card-meta">
+                            <span>📅 ${v.year}</span>
+                            <span>⚙️ ${v.transmission}</span>
+                            <span>🛣️ ${v.mileage}</span>
+                        </div>
+                        <h3 class="vehicle-card-title">${v.fullName}</h3>
+                        <p class="vehicle-card-location">📍 ${v.city}</p>
+                        <p class="vehicle-card-price">${v.price}</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(v));
+                vehiclesGrid.appendChild(card);
+            });
+        }
+
+        renderVehicles(vehicles);
+
+        // ============================================================
+        // FILTROS DE BÚSQUEDA
+        // ============================================================
+        const searchBtn = document.getElementById('searchBtn');
+        searchBtn.addEventListener('click', () => {
+            const typeFilter = document.getElementById('filterType').value;
+            const brandFilter = document.getElementById('filterBrand').value;
+            const modelFilter = document.getElementById('filterModel').value.toLowerCase().trim();
+            const priceFilter = document.getElementById('filterPrice').value;
+
+            let filtered = vehicles;
+            if (typeFilter) filtered = filtered.filter(v => v.type === typeFilter);
+            if (brandFilter) filtered = filtered.filter(v => v.brand === brandFilter);
+            if (modelFilter) filtered = filtered.filter(v => v.model.toLowerCase().includes(
+                modelFilter));
+            if (priceFilter) filtered = filtered.filter(v => parseInt(v.price.replace(/[^0-9]/g, '')) <=
+                parseInt(priceFilter));
+
+            renderVehicles(filtered);
+            // Re-aplicar reveal después del render
+            setTimeout(() => {
+                revealElements();
+            }, 100);
+            // Scroll a vehículos
+            document.getElementById('vehiculos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // ============================================================
+        // MODAL DETALLE VEHÍCULO
+        // ============================================================
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalGallery = document.getElementById('modalGallery');
+        const modalBody = document.getElementById('modalBody');
+
+        function openModal(vehicle) {
+            modalGallery.innerHTML = vehicle.images
+                .map(img => `<img src="${img}" alt="${vehicle.fullName}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=600&q=60'">`)
+                .join('');
+            modalBody.innerHTML = `
+                <h2 id="modalTitle">${vehicle.fullName}</h2>
+                <p class="modal-price">${vehicle.price}</p>
+                <p style="color:var(--gris-muy-claro);margin-bottom:1rem;">${vehicle.description}</p>
+                <div class="modal-specs">
+                    ${Object.entries(vehicle.specs).map(([key, val]) => `
+                        <div class="modal-spec">
+                            <div class="spec-label">${key}</div>
+                            <div class="spec-value">${val}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <a href="https://wa.me/573105566228?text=Hola%20Caobos%20Prime%20Motors,%20estoy%20interesado%20en%20este%20veh%C3%ADculo%20${encodeURIComponent(vehicle.fullName)}%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener" class="modal-whatsapp-btn">
+                    💬 Contactar vendedor por WhatsApp
+                </a>
+            `;
+            modalOverlay.classList.add('active');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            modalOverlay.querySelector('.modal').scrollTop = 0;
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+        });
+
+        // ============================================================
+        // SCROLL REVEAL ANIMATIONS (Intersection Observer)
+        // ============================================================
+        function revealElements() {
+            const revealables = document.querySelectorAll(
+                '.vehicle-card, .benefit-card, .testimonial-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+            revealables.forEach(el => {
+                if (!el.classList.contains('revealed')) {
+                    observer.observe(el);
+                }
+            });
+        }
+
+        revealElements();
+
+        // Re-evaluar al hacer scroll (debounce ligero)
+        let revealTimeout;
+        window.addEventListener('scroll', () => {
+            clearTimeout(revealTimeout);
+            revealTimeout = setTimeout(revealElements, 100);
+        });
+
+        // ============================================================
+        // COUNTERS ANIMADOS
+        // ============================================================
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let countersAnimated = false;
+
+        function animateCounters() {
+            if (countersAnimated) return;
+            const statsSection = document.querySelector('.stats-section');
+            if (!statsSection) return;
+            const rect = statsSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 80 && rect.bottom > 0) {
+                countersAnimated = true;
+                statNumbers.forEach(el => {
+                    const target = parseInt(el.getAttribute('data-target'));
+                    const duration = 2000;
+                    const startTime = performance.now();
+
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cúbico
+                        const current = Math.floor(eased * target);
+                        el.textContent = current.toLocaleString('es-CO');
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            el.textContent = target.toLocaleString('es-CO');
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                });
+            }
+        }
+
+        window.addEventListener('scroll', animateCounters);
+        // También intentar al cargar
+        setTimeout(animateCounters, 600);
+
+        // ============================================================
+        // SMOOTH SCROLLING PARA LINKS INTERNOS (ya con CSS scroll-behavior)
+        // ============================================================
+
+        // ============================================================
+        // ACTUALIZAR AÑO EN FOOTER
+        // ============================================================
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ============================================================
+        // PARALLAX SUTIL EN HERO
+        // ============================================================
+        const heroBg = document.querySelector('.hero-bg');
+        window.addEventListener('scroll', () => {
+            if (heroBg && window.scrollY < window.innerHeight) {
+                const offset = window.scrollY * 0.25;
+                heroBg.style.transform = `scale(1.05) translateY(${offset}px)`;
+            }
+        });
+
+        console.log('🚗 CAOBOS PRIME MOTORS - Portal premium inicializado correctamente.');
+        console.log('✨ "El lujo que mereces, el valor que buscas"');
+    })();
+</script>
+</body>
+</html>
